@@ -48,6 +48,26 @@
 [data-note=today] .today .nt>div{padding-block:14px 16px}
 }
 @media(max-width:480px){.try>p{display:none}}
+.nb{width:240px;flex:none;padding:14px 16px 16px;background:#fff;border-radius:10px;box-shadow:0 2px 14px rgba(17,18,20,.16);font-size:16px;line-height:1.42;text-align:left}
+.score{margin-top:clamp(72px,8.3vw,120px)}
+.score h2{font:400 clamp(38px,3.7vw,52px)/1.05 Anton,Impact,sans-serif;letter-spacing:0;text-transform:uppercase;text-align:center;text-wrap:balance}
+.lb{display:flex;justify-content:center;align-items:flex-start;gap:24px;margin-top:clamp(20px,2.5vw,36px)}
+.shots{display:flex;gap:24px;max-width:100%}
+.shots img{display:block;flex:0 1 390px;min-width:0;width:390px;height:auto;border-radius:24px}
+.full{margin:clamp(56px,7.2vw,104px) calc(50% - 50vw) 0;padding:clamp(56px,6.1vw,88px) var(--pad);background:#1a3fd6}
+.pop{position:relative;width:480px;max-width:100%;margin:auto}
+.pop>img{display:block;width:100%;height:auto;padding-bottom:14px;background:#fff;border-radius:28px;box-sizing:border-box}
+.pop .nb{position:absolute;left:calc(100% + 16px);top:72px}
+@media(max-width:1180px){
+.lb{flex-direction:column;align-items:center}
+.nb{order:-1;box-sizing:border-box;width:100%;max-width:804px;background:#f3f4f5;box-shadow:none}
+.pop .nb{position:static;margin-bottom:24px;background:#fff}
+}
+@media(max-width:800px){
+.lb{gap:20px}
+.shots{align-self:stretch;max-width:none;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);scroll-padding:var(--pad);scrollbar-width:none}
+.shots img{flex:none;width:300px;scroll-snap-align:start;border-radius:20px}
+}
 </style>
 </head>
 <body>
@@ -66,6 +86,12 @@
 <div class="go play"><div class="nt"><div><div class="who"><span><img src="img/adam-wink.svg" alt=""></span>Adam</div><p>This works, play it here.</p></div></div><div id="game"></div></div>
 <div class="go today"><div class="nt"><div><div class="who"><span><img src="img/adam-wink.svg" alt=""></span>Adam</div><p>That was 29 December. Today's games are here.</p></div></div><a class="live" href="https://hopeful-marten.apps.podda.app/">Play today's games<span aria-hidden="true">↗︎</span></a></div>
 </section>
+<section class="score"><h2>What’s your ball knowledge like?</h2>
+<div class="lb"><div class="shots" tabindex="0" role="group" aria-label="Leaderboard screenshots"><img src="img/bk-day.webp" width="390" height="594" loading="lazy" alt="Today's table in Ball Knowledge: eight players ranked by points, with Adam third on 714."><img src="img/bk-month.webp" width="390" height="594" loading="lazy" alt="The December table: players ranked by average score per day, with days played, total and best."></div>
+<div class="nb"><div class="who"><span><img src="img/adam-wink.svg" alt=""></span>Adam</div><p>This is the live global leaderboard. It updates every day and keeps a monthly record based on your average score. You can create your own leagues too.</p></div></div>
+</section>
+
+<div class="full"><div class="pop"><div class="nb"><div class="who"><span><img src="img/adam-wink.svg" alt=""></span>Adam</div><p>Share it far and wide.</p></div><img src="img/bk-share.webp" width="352" height="520" loading="lazy" alt="The pop-up at the end of a day: It is decentttt, 714 out of 1,000, 3rd of 8 today, a coloured square for each of the ten games, and a blue Share your score button."></div></div>
 </main>
 
 <footer id="foot"><p>Email me</p>
