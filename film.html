@@ -18,7 +18,14 @@
 <link rel="preload" href="fonts/switzer-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="expect" href="#foot" blocking="render">
 <link rel="stylesheet" href="style.css">
-<style>.big{transition:background-color .5s}.big:has(.yt.on){background-color:transparent} /* the panel fades as the video comes in */</style>
+<style>.big{transition:background-color .5s}.big:has(.yt.on){background-color:transparent} /* the panel fades as the video comes in */
+/* the comment sits just above the video and arrives with it */
+.film{position:relative}
+.nt{position:absolute;right:11.25%;bottom:calc(95% + 12px);width:240px;padding:14px 16px 16px;background:#fff;border-radius:10px;box-shadow:0 2px 14px rgba(17,18,20,.16);font-size:16px;line-height:1.42;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .28s .5s,transform .4s var(--ease) .5s,visibility .28s .5s}
+.big:has(.yt.on)+.nt{visibility:visible;opacity:1;transform:none}
+@media(max-width:1100px){.nt{right:0;display:flex;align-items:center;gap:8px;width:max-content;padding:7px 14px 7px 8px}.nt .who{margin:0;font-size:0;gap:0}}
+@media(max-width:800px){.nt{right:4%;bottom:calc(84.5% + 8px)}}
+</style>
 <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a:not([href*=':'],[href^='#'],[download])"},"eagerness":"immediate"}],"prerender":[{"where":{"selector_matches":"a:not([href*=':'],[href^='#'],[download])"},"eagerness":"moderate"}]}</script>
 <script src="site.js"></script>
 </head>
@@ -32,7 +39,8 @@
 
 <main>
 <div class="head"><h1>To Suffocate Smiling</h1><p>Short film, writer and director</p></div>
-<div class="panel big" style="--c:#1f2a44"><a class="art poster" href="https://www.youtube.com/watch?v=1R-1Y7M-Jsg&amp;t=238s" aria-label="Watch To Suffocate Smiling on YouTube"><img src="img/poster-wide.webp" alt="Poster for To Suffocate Smiling" decoding="sync"></a></div>
+<div class="film"><div class="panel big" style="--c:#1f2a44"><a class="art poster" href="https://www.youtube.com/watch?v=1R-1Y7M-Jsg&amp;t=238s" aria-label="Watch To Suffocate Smiling on YouTube"><img src="img/poster-wide.webp" alt="Poster for To Suffocate Smiling" decoding="sync"></a></div>
+<div class="nt"><div class="who"><span><img src="img/adam-wink.svg" alt=""></span>Adam</div><p>You could be on mute!</p></div></div>
 </main>
 
 <footer id="foot"><p>Email me</p>
