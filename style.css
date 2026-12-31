@@ -1,0 +1,136 @@
+@font-face{font-family:Switzer;src:url(fonts/switzer-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Switzer;src:url(fonts/switzer-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Gelasio;src:url(fonts/gelasio.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Anton;src:url(fonts/anton.woff2) format("woff2");font-display:swap}
+:root{--bg:#fff;--ink:#111214;--dim:#66686d;--line:#e4e4e6;--ease:cubic-bezier(.22,1,.36,1);--pad:clamp(18px,5.5vw,80px);color-scheme:light}
+html{scroll-padding-top:56px;background:var(--bg)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0 auto;max-width:1440px;padding:0 var(--pad) 40px;background:var(--bg);color:var(--ink);font:18px/1.5 Switzer,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,figure,blockquote{margin:0;padding:0;font-weight:400}ul{list-style:none}
+h1,h2,h3,.lately button{font-family:Gelasio,Georgia,serif;letter-spacing:-.022em}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:#9a9ca1}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+img{display:block}
+
+/* ---------- header, on every page ---------- */
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 calc(-1*var(--pad));padding:16px var(--pad);font-size:17px;white-space:nowrap;position:sticky;top:0;z-index:10;background:var(--bg);view-transition-name:header;transition:translate .3s var(--ease)}
+/* slides away going down the page, comes back going up; stays put for keyboard users and while Contact is open */
+header.away:not(:has(:focus-visible,[open])){translate:0 -100%}
+header a{text-decoration:none;padding:10px 0}header>a{font:400 24px/1.2 Gelasio,Georgia,serif;letter-spacing:-.022em;padding:8px 0}nav{display:flex;align-items:center;gap:22px}
+.ct{position:relative;margin:4px 0}
+.ct summary{list-style:none;cursor:pointer;padding:6px 16px;border-radius:999px;background:var(--ink);color:#fff}
+.ct summary::-webkit-details-marker{display:none}
+.ct>div{position:absolute;right:0;top:100%;z-index:9;padding-top:8px}
+.ct ul{padding:8px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line),0 14px 34px rgb(17 18 20/.13);animation:ct .28s var(--ease)}
+.ct li a{display:flex;justify-content:space-between;gap:28px;padding:9px 16px;border-radius:999px}
+.ct li span{color:var(--dim)}.ct li a:hover{background:#f3f3f4}
+@keyframes ct{from{opacity:0;transform:translateY(-8px)}}
+
+/* ---------- panels: the same markup is small on Home and large on a project's page ---------- */
+/* Every panel sizes its picture from its own width, so the small and large versions match exactly. */
+.panel{display:block;position:relative;overflow:hidden;border-radius:10px;background:var(--c);aspect-ratio:1.65;container-type:inline-size;text-decoration:none;color:#fff}
+.art{position:absolute;inset:0;margin:auto;width:fit-content;height:fit-content}
+.hero{aspect-ratio:2.246;--c:#ff7a45}
+.me{height:86%}.me img{height:100%;width:auto;border-radius:6px}
+.logo{width:74%;mix-blend-mode:multiply}.logo img{width:100%;height:auto}
+.word{font:400 15cqw/1.02 Anton,Impact,sans-serif;text-transform:uppercase}
+.word img{display:inline-block;width:.62em;height:.62em;margin-left:.1em;vertical-align:baseline}
+.poster{width:86%}.poster img{width:100%;height:auto;border-radius:6px}.blog{width:100%;margin-top:0}.blog img{width:100%;height:auto}
+.site::after{content:"";position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);pointer-events:none}
+.tour{width:100%;height:auto;animation:tour 40s ease-in-out infinite}
+@keyframes tour{0%,6%{transform:translateY(0)}48%,54%{transform:translateY(calc(75cqw - 100%))}96%,100%{transform:translateY(0)}}
+[data-wait] .tour{animation:none}
+.site:hover .tour,html[data-vt] .tour{animation-play-state:paused}
+
+/* a project's page: title, then the large panel */
+.head{text-align:center;display:grid;gap:8px;padding:clamp(26px,3vw,40px) 0}
+.head h1{font-size:clamp(26px,5vw,34px);line-height:1.1}.head p{color:var(--dim)}
+.big{aspect-ratio:2.065}.big .word{font-size:13.1cqw}
+.big .poster,.yt{width:77.5%}
+/* the real site or video fades in over its picture */
+.big iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;opacity:0;transition:opacity .5s}
+.big iframe.on{opacity:1}
+.big iframe.yt{margin:auto;width:77.5%;height:auto;aspect-ratio:16/9;border-radius:6px;background:none}
+.out{text-align:center;margin-top:16px}
+
+/* ---------- Home ---------- */
+.intro{max-width:690px;margin:auto;padding:clamp(40px,5.3vw,76px) 0 clamp(38px,4.5vw,64px);text-align:center;text-wrap:balance;font-size:clamp(23px,2vw,28px);line-height:1.36}
+.intro a:hover{text-decoration-color:var(--ink)}
+.sec{margin-top:clamp(56px,6.1vw,88px);border-top:1px solid var(--line);padding-top:22px}
+.sec h2{font-size:clamp(28px,2.4vw,34px);line-height:1.15;margin-bottom:clamp(26px,2.5vw,36px)}
+.sec h3{font-size:24px;line-height:1.25}
+.dim,.tiles p,.rows span+span,.lately button span+span,.trips figcaption{color:var(--dim)}
+.feat{display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:center;margin-bottom:40px}
+.feat p{margin-top:12px;text-wrap:pretty}.feat h3+a,.feat p+a{display:inline-block;margin-top:12px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 12px}
+.tiles .panel{aspect-ratio:1.5;margin-bottom:12px}.tiles h3{font-size:18px}.tiles p{font-size:17px;line-height:1.4}
+.rows,.lately{border-bottom:1px solid var(--line)}
+.rows li,.lately li{border-top:1px solid var(--line);line-height:1.4}
+.rows li,.lately button{display:flex;justify-content:space-between;gap:20px;padding:11px 0}
+.rows span+span,.lately button span+span{flex:none}
+.lately button{width:100%;border:0;background:none;color:inherit;font-size:18px;line-height:1.4;text-align:left;cursor:pointer}
+.ld{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s cubic-bezier(.4,0,.2,1),visibility .3s}
+.open .ld{grid-template-rows:1fr;visibility:visible}.ld>div{overflow:hidden;min-height:0}
+.lr{display:flex;gap:32px;padding:6px 0 24px}.lr>div{max-width:520px}.lr a{display:inline-block;margin-top:10px}
+.lr>img,.fit{width:264px;height:135px;flex:none;object-fit:cover;border-radius:10px}.fit{padding:10px;background:#f3f3f4}.fit img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.two h3{font-size:18px;color:var(--dim);margin-bottom:14px}
+.ref{display:flex;gap:22px;align-items:flex-start;margin-top:32px;background:#f7b3c8;border-radius:10px;padding:26px;font-size:14px;line-height:1.45}
+.ref img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none}.ref figcaption{font-weight:700;margin-top:12px}
+.trips{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+.trips img{width:100%;height:clamp(220px,27.7vw,400px);object-fit:cover;border-radius:10px}.trips figure:first-child img{object-position:100%}
+.trips figcaption{font-size:16px;margin-top:8px}
+
+/* ---------- Adam's comment notes, on Ball Knowledge and the CV ---------- */
+.who{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin-bottom:8px}
+.who span{--d:28px;display:block;width:var(--d);height:var(--d);border-radius:50%;overflow:hidden;position:relative;flex:none}
+.who img{position:absolute;width:calc(var(--d)*2.1);height:auto;left:calc(var(--d)*-1);top:calc(var(--d)*-.18);max-width:none}
+
+/* ---------- footer, on every page ---------- */
+footer{margin-top:clamp(56px,6.1vw,88px);border-top:1px solid var(--line);padding-top:22px;color:var(--dim)}
+footer div{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:6px}
+footer a{color:var(--ink)}footer a:hover{text-decoration-color:var(--ink)}
+.em{font:400 clamp(20px,7vw,64px)/1.2 Gelasio,Georgia,serif;letter-spacing:-.022em;text-underline-offset:.14em}
+footer button{font:inherit;font-size:17px;min-width:96px;padding:6px 16px;border:0;border-radius:999px;background:#f3f3f4;color:var(--ink);cursor:pointer}footer button:hover{background:var(--line)}
+footer ul{display:flex;flex-wrap:wrap;gap:4px 22px}footer li a{display:block;padding:6px 0}
+footer .end{justify-content:space-between;margin-top:clamp(36px,4.5vw,64px);font-size:16px}
+
+@media(max-width:800px){.feat,.two{grid-template-columns:1fr;gap:16px}.feat{margin-bottom:44px}.two{gap:40px}.tiles{grid-template-columns:1fr;gap:30px}.trips{grid-template-columns:1fr 1fr}.hero{aspect-ratio:1}
+.big{aspect-ratio:1.333}.big .word{font-size:15cqw}.big .poster,.big iframe.yt{width:92%}
+.lr{gap:16px;font-size:16px}.lr>img,.fit{width:116px;height:96px}.ref{gap:16px;padding:20px}.ref img{width:60px;height:60px}}
+@media(max-width:480px){header{font-size:16px}nav>a{display:none}}
+@media(max-width:360px){.ct li a{gap:12px;padding:9px 8px}}
+
+/* ---------- movement ---------- */
+@media(prefers-reduced-motion:no-preference){
+@media(hover:hover){.sec a.panel{transition:scale .18s ease-out}.sec a.panel:hover{scale:1.025}}
+
+/* First visit to Home: sentence, then panel, then photo rise into place. */
+@keyframes rise{from{opacity:0;translate:0 40px}}
+@keyframes grow{from{scale:.8}}
+.first .intro{animation:rise 1.5s var(--ease) .15s backwards}
+.first .hero{animation:rise 1.5s var(--ease) .21s backwards,grow 1.5s var(--ease) .21s backwards}
+.first .me img{animation:rise 1.5s var(--ease) .42s backwards}
+
+/* Opening a project: the panel grows, its picture travels with it, the title rises in just after.
+   site.js names the two panels; browsers without this just change page. */
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.45s;animation-timing-function:var(--ease)}
+html[data-vt=out]::view-transition-group(*){animation-duration:.36s}
+::view-transition-image-pair(panel){overflow:clip;border-radius:10px}
+::view-transition-old(panel),::view-transition-new(panel){mix-blend-mode:normal}
+html[data-vt=in]::view-transition-old(panel),html[data-vt=out]::view-transition-new(panel){animation:none;height:100%;object-fit:cover;object-position:top}
+/* site pictures line up by width, so the two copies never show double */
+html[data-site]::view-transition-old(panel),html[data-site]::view-transition-new(panel){height:auto}
+/* from the photo to a project: the two panels hold the same shape while one fades over the other */
+html[data-swap]::view-transition-old(panel),html[data-swap]::view-transition-new(panel){height:100%;object-fit:cover;object-position:top}
+@keyframes show{from{opacity:0}}
+html[data-vt=in]::view-transition-new(panel){animation:show .25s ease both}
+html[data-vt=out]::view-transition-old(panel){animation:show .25s ease reverse both;z-index:1}
+/* Both ends show the same picture, so only ever draw the sharper, larger one. */
+html[data-vt]::view-transition-old(art),html[data-vt]::view-transition-new(art){animation:none;mix-blend-mode:normal}
+html[data-vt=in]::view-transition-old(art),html[data-vt=out]::view-transition-new(art){display:none}
+html[data-vt]::view-transition-new(title){animation:rise .6s var(--ease) .2s both}
+}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
