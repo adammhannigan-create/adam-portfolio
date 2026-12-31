@@ -15,7 +15,41 @@ const store = {
 };
 const homePanel = page => $(`.panel[data-page="${page}"]`);
 const seen = e => { const r = e?.getBoundingClientRect(); return !!r && r.bottom > 0 && r.top < innerHeight };
-const clock = p => p?.querySelector('.tour')?.getAnimations()[0];
+// a preview video plays over its first frame; only the size this screen needs is loaded, and none with reduced motion
+const film = panel => {
+  let v = panel.querySelector('video');
+  if (v || calm) return v;
+  v = document.createElement('video');
+  v.muted = v.loop = v.playsInline = true;
+  v.preload = 'auto';
+  v.src = `${panel.dataset.video}-${matchMedia('(max-width:800px)').matches ? 'narrow' : 'wide'}.mp4`;
+  panel.append(v);
+  return v;
+};
+const play = v => v?.play().catch(() => {}); // a phone saving power may refuse; the picture stays
+// what a playing video shows right now, so the next page can hold that picture until its own copy gets there
+const still = v => {
+  if (!v || v.readyState < 2 || !v.currentTime) return {};
+  const c = document.createElement('canvas'), w = Math.min(v.videoWidth, 1280);
+  c.width = w; c.height = w * v.videoHeight / v.videoWidth;
+  c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+  return { time: v.currentTime, frame: c.toDataURL('image/jpeg', .8) };
+};
+const carryOn = (panel, { time, frame }) => {
+  const v = film(panel);
+  if (!v) return;
+  if (frame) {
+    const img = new Image();
+    img.alt = ''; img.src = frame;
+    panel.append(img);
+    v.addEventListener('timeupdate', function there() {
+      if (v.seeking || v.readyState < 3 || v.currentTime < time) return;
+      img.remove(); v.removeEventListener('timeupdate', there);
+    });
+    v.currentTime = time;
+  }
+  play(v);
+};
 const name = (panel, art) => {
   panel.style.viewTransitionName = 'panel';
   const a = panel.querySelector('.art');
@@ -47,7 +81,7 @@ addEventListener('pageswap', e => {
   }
   if (!seen(panel)) return store.set(null);
   name(panel, !swap);
-  store.set({ dir, page, swap, time: clock(panel)?.currentTime });
+  store.set({ dir, page, swap, ...still(panel.querySelector('video')) });
 });
 
 // arriving: name the matching panel here, so the browser moves one into the other
@@ -62,10 +96,7 @@ addEventListener('pagereveal', e => {
   root.dataset.vt = s.dir;
   if (s.swap) root.dataset.swap = '';
   else if (panel.classList.contains('site')) root.dataset.site = '';
-  if (!s.swap && s.time != null) {
-    panel.removeAttribute('data-wait');
-    const c = clock(panel); if (c) c.currentTime = s.time;
-  }
+  if (panel.dataset.video) carryOn(panel, s);
   e.viewTransition.finished.finally(clear);
 });
 // a page kept in memory comes back with its live site or video showing again
@@ -115,11 +146,10 @@ addEventListener('DOMContentLoaded', () => {
   /* ---------- Home ---------- */
   // each site video starts from the top when most of it is on screen, and rewinds once it is off
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (root.dataset.vt) return;
-    if (e.intersectionRatio >= .8) e.target.removeAttribute('data-wait');
-    else if (!e.isIntersecting) e.target.setAttribute('data-wait', '');
+    if (e.isIntersecting) { const v = film(e.target); if (e.intersectionRatio >= .8) play(v) }
+    else { const v = e.target.querySelector('video'); if (v) { v.pause(); v.currentTime = 0 } }
   }), { threshold: [0, .8] });
-  $$('.sec .site').forEach(p => { if (p.querySelector('.tour')) { if (!root.dataset.vt) p.setAttribute('data-wait', ''); io.observe(p) } });
+  $$('.sec [data-video]').forEach(p => io.observe(p));
 
   // Lately opens on hover with a mouse, on tap or Enter otherwise
   const row = li => $$('.lately li').forEach(l => { l.classList.toggle('open', l === li); l.firstElementChild.setAttribute('aria-expanded', l === li) });
@@ -130,14 +160,8 @@ addEventListener('DOMContentLoaded', () => {
   $('.lately')?.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') row(null) });
 
   /* ---------- project pages ---------- */
-  // a preview video plays over its first frame; only the size this screen needs is loaded, and none with reduced motion
-  const vp = $('[data-video]');
-  if (vp && !calm) onScreen(() => {
-    const v = document.createElement('video');
-    v.muted = v.loop = v.autoplay = v.playsInline = true;
-    v.src = `${vp.dataset.video}-${matchMedia('(max-width:800px)').matches ? 'narrow' : 'wide'}.mp4`;
-    vp.append(v);
-  });
+  const top = $('.big[data-video]');
+  if (top) onScreen(() => play(film(top)));
   // graphs grow once, when they are scrolled to
   const grow = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.replace('wait', 'grow'); grow.unobserve(e.target) } }), { threshold: .4 });
   if (!calm) $$('.graph').forEach(g => { g.classList.add('wait'); grow.observe(g) });
