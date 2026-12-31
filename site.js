@@ -1,0 +1,127 @@
+// Shared by every page. Loaded in the head without defer, because 'pagereveal' fires before the page's first paint.
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, mouse = matchMedia('(hover:hover)');
+
+/* ---------- page change: a panel on Home grows into its project's page, and shrinks back ---------- */
+// the file name without .html; Home is ''
+const key = url => new URL(url).pathname.split('/').pop().replace(/\.html$/, '').replace(/^index$/, '');
+const here = key(location.href);
+const store = {
+  get() { try { return JSON.parse(sessionStorage.vt || 'null') } catch { return null } },
+  set(v) { try { sessionStorage.vt = JSON.stringify(v) } catch {} }
+};
+const homePanel = page => $(`.panel[data-page="${page}"]`);
+const seen = e => { const r = e?.getBoundingClientRect(); return !!r && r.bottom > 0 && r.top < innerHeight };
+const clock = p => p?.querySelector('.tour')?.getAnimations()[0];
+const name = (panel, art) => {
+  panel.style.viewTransitionName = 'panel';
+  const a = panel.querySelector('.art');
+  if (art && a) a.style.viewTransitionName = 'art';
+};
+const clear = () => {
+  $$('.panel,.art,.head').forEach(e => e.style.viewTransitionName = '');
+  for (const k of ['vt', 'site', 'swap']) delete root.dataset[k];
+};
+
+let clicked = null;
+addEventListener('click', e => { clicked = e.target.closest('a') }, true);
+
+// leaving a page: name the panel that moves, and tell the next page what is coming
+addEventListener('pageswap', e => {
+  if (!e.viewTransition || !e.activation) return;
+  const to = key(e.activation.entry.url), last = store.get();
+  let panel, page, dir, swap;
+  if (!here) {
+    dir = 'in'; page = to;
+    const from = clicked && (clicked.closest('.panel') || clicked.closest('.feat')?.querySelector('.panel') || (clicked.closest('.intro') && $('.hero')));
+    panel = from || homePanel(to);
+    swap = panel === $('.hero');
+  } else if (!to) {
+    dir = 'out'; page = here; panel = $('.big');
+    swap = last?.page === here && last.swap;
+    // the live site or video steps aside so its picture can shrink back home
+    $$('.big iframe').forEach(f => f.style.display = 'none');
+  }
+  if (!seen(panel)) return store.set(null);
+  name(panel, !swap);
+  store.set({ dir, page, swap, time: clock(panel)?.currentTime });
+});
+
+// arriving: name the matching panel here, so the browser moves one into the other
+addEventListener('pagereveal', e => {
+  const s = store.get();
+  clear();
+  if (!e.viewTransition || !s || (s.dir === 'in' ? s.page !== here : here)) return;
+  const panel = s.dir === 'in' ? $('.big') : s.swap ? $('.hero') : homePanel(s.page);
+  if (!seen(panel)) return;
+  name(panel, !s.swap);
+  if (s.dir === 'in') $('.head').style.viewTransitionName = 'title';
+  root.dataset.vt = s.dir;
+  if (s.swap) root.dataset.swap = '';
+  else if (panel.classList.contains('site')) root.dataset.site = '';
+  if (!s.swap && s.time != null) {
+    panel.removeAttribute('data-wait');
+    const c = clock(panel); if (c) c.currentTime = s.time;
+  }
+  e.viewTransition.finished.finally(clear);
+});
+// a page kept in memory comes back with its live site or video showing again
+addEventListener('pageshow', e => { if (e.persisted) $$('.big iframe').forEach(f => f.style.display = '') });
+
+// first visit to Home: the sentence, panel and photo rise in
+if (!here && !calm && !location.hash && !document.referrer.startsWith(location.origin)) {
+  root.classList.add('first');
+  setTimeout(() => root.classList.remove('first'), 2100);
+}
+
+addEventListener('DOMContentLoaded', () => {
+  /* ---------- header ---------- */
+  const head = $('header'), ct = $('.ct');
+  let last = scrollY;
+  addEventListener('scroll', () => {
+    const y = Math.max(0, scrollY), d = y - last;
+    if (y < 80) head.classList.remove('away');
+    else if (Math.abs(d) < 6) return;
+    else head.classList.toggle('away', d > 0);
+    last = y;
+  }, { passive: true });
+  // a mouse opens Contact by pointing, so its click must not shut it; touch and keyboard still toggle
+  ct.addEventListener('mouseenter', () => { if (mouse.matches) ct.open = true });
+  ct.addEventListener('mouseleave', () => { if (mouse.matches) ct.open = false });
+  ct.firstElementChild.addEventListener('click', e => { if (e.detail && mouse.matches) e.preventDefault() });
+  addEventListener('click', e => { if (!ct.contains(e.target)) ct.open = false });
+  // your name goes back to where you were on Home, if that is where you came from
+  head.firstElementChild.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || !here || !self.navigation?.canGoBack) return;
+    const before = navigation.entries()[navigation.currentEntry.index - 1];
+    if (before && key(before.url) === '') { e.preventDefault(); navigation.back() }
+  });
+
+  /* ---------- footer ---------- */
+  $('#copy').addEventListener('click', e => {
+    const b = e.currentTarget, say = t => { b.textContent = t; setTimeout(() => b.textContent = 'Copy', 1600) };
+    navigator.clipboard.writeText('adammhannigan@gmail.com').then(() => say('Copied'), () => say('Press the address'));
+  });
+
+  /* ---------- Home ---------- */
+  // each site video starts from the top when most of it is on screen, and rewinds once it is off
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (root.dataset.vt) return;
+    if (e.intersectionRatio >= .8) e.target.removeAttribute('data-wait');
+    else if (!e.isIntersecting) e.target.setAttribute('data-wait', '');
+  }), { threshold: [0, .8] });
+  $$('.sec .site').forEach(p => { if (p.querySelector('.tour')) { if (!root.dataset.vt) p.setAttribute('data-wait', ''); io.observe(p) } });
+
+  // Lately opens on hover with a mouse, on tap or Enter otherwise
+  const row = li => $$('.lately li').forEach(l => { l.classList.toggle('open', l === li); l.firstElementChild.setAttribute('aria-expanded', l === li) });
+  $$('.lately li').forEach(li => {
+    li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') row(li) });
+    li.firstElementChild.addEventListener('click', e => row(li.classList.contains('open') && e.pointerType !== 'mouse' ? null : li));
+  });
+  $('.lately')?.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') row(null) });
+
+  /* ---------- project pages ---------- */
+  // graphs grow once, when they are scrolled to
+  const grow = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.replace('wait', 'grow'); grow.unobserve(e.target) } }), { threshold: .4 });
+  if (!calm) $$('.graph').forEach(g => { g.classList.add('wait'); grow.observe(g) });
+});
