@@ -2,6 +2,9 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, mouse = matchMedia('(hover:hover)');
 
+// Chrome may build a page ahead of the click: hold videos and timers until it is really on screen
+const onScreen = f => document.prerendering ? document.addEventListener('prerenderingchange', f, { once: true }) : f();
+
 /* ---------- page change: a panel on Home grows into its project's page, and shrinks back ---------- */
 // the file name without .html; Home is ''
 const key = url => new URL(url).pathname.split('/').pop().replace(/\.html$/, '').replace(/^index$/, '');
@@ -74,6 +77,12 @@ if (!here && !calm && !location.hash && !document.referrer.startsWith(location.o
   setTimeout(() => root.classList.remove('first'), 2100);
 }
 
+// Chrome loads pages ahead by itself (the speculationrules in each head); elsewhere, fetch them quietly once this page is done
+if (!HTMLScriptElement.supports?.('speculationrules')) addEventListener('load', () => {
+  const pages = $$('a[href]').filter(a => a.origin === location.origin && a.pathname !== location.pathname && !a.pathname.endsWith('.pdf')).map(a => a.pathname);
+  new Set(pages).forEach(p => fetch(p, { priority: 'low' }).catch(() => {}));
+});
+
 addEventListener('DOMContentLoaded', () => {
   /* ---------- header ---------- */
   const head = $('header'), ct = $('.ct');
@@ -121,6 +130,14 @@ addEventListener('DOMContentLoaded', () => {
   $('.lately')?.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') row(null) });
 
   /* ---------- project pages ---------- */
+  // a preview video plays over its first frame; only the size this screen needs is loaded, and none with reduced motion
+  const vp = $('[data-video]');
+  if (vp && !calm) onScreen(() => {
+    const v = document.createElement('video');
+    v.muted = v.loop = v.autoplay = v.playsInline = true;
+    v.src = `${vp.dataset.video}-${matchMedia('(max-width:800px)').matches ? 'narrow' : 'wide'}.mp4`;
+    vp.append(v);
+  });
   // graphs grow once, when they are scrolled to
   const grow = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.replace('wait', 'grow'); grow.unobserve(e.target) } }), { threshold: .4 });
   if (!calm) $$('.graph').forEach(g => { g.classList.add('wait'); grow.observe(g) });

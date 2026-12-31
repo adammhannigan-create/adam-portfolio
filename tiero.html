@@ -18,6 +18,7 @@
 <link rel="preload" href="fonts/switzer-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="expect" href="#foot" blocking="render">
 <link rel="stylesheet" href="style.css">
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a:not([href*=':'],[href^='#'],[download])"},"eagerness":"immediate"}],"prerender":[{"where":{"selector_matches":"a:not([href*=':'],[href^='#'],[download])"},"eagerness":"moderate"}]}</script>
 <script src="site.js"></script>
 </head>
 <body>
@@ -30,8 +31,7 @@
 
 <main>
 <div class="head"><h1>Tiero</h1><p>Co-founder</p></div>
-<div class="panel big site" style="--c:#fbfaf7"><img class="tour" src="img/tierosite.webp" alt="The Tiero website, scrolling down the homepage" decoding="sync">
-<iframe style="width:150%;height:150%;transform:scale(.6667);transform-origin:0 0" src="https://tiero.co.uk/" title="The Tiero website, live" onload="this.classList.add('on')"></iframe></div>
+<a class="panel big site" style="--c:#fff" href="https://tiero.co.uk/" aria-label="Open tiero.co.uk" data-video="video/tiero"><picture><source media="(max-width:800px)" srcset="video/tiero-narrow.webp"><img src="video/tiero-wide.webp" alt="The Tiero website, with Adam's doodle moving a cursor around it" decoding="sync"></picture></a>
 <p class="out"><a href="https://tiero.co.uk/">Open tiero.co.uk</a></p>
 </main>
 
