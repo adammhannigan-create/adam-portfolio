@@ -22,9 +22,14 @@
 /* the comment sits just above the video and arrives with it */
 .film{position:relative}
 .nt{position:absolute;right:11.25%;bottom:calc(95% + 12px);width:240px;padding:14px 16px 16px;background:#fff;border-radius:10px;box-shadow:0 2px 14px rgba(17,18,20,.16);font-size:16px;line-height:1.42;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .28s .5s,transform .4s var(--ease) .5s,visibility .28s .5s}
-.big:has(.yt.on)+.nt{visibility:visible;opacity:1;transform:none}
+.big:has(.yt.on)~.nt{visibility:visible;opacity:1;transform:none}
 @media(max-width:1100px){.nt{right:0;display:flex;align-items:center;gap:8px;width:max-content;padding:7px 14px 7px 8px}.nt .who{margin:0;font-size:0;gap:0}}
 @media(max-width:800px){.nt{right:4%;bottom:calc(84.5% + 8px)}}
+
+/* the score comment follows the mute one 5 seconds later: beside the video, a third of the way up, or under it where there is no room */
+.film .score{right:calc(88.75% + 12px);bottom:33%;width:min(196px,calc(11.25% + var(--pad) - 24px));transition-delay:5.5s}
+@media(max-width:1200px){.film .score{right:auto;left:11.25%;bottom:auto;top:calc(95% + 12px);width:min(480px,77.5%);display:flex;align-items:flex-start;gap:8px;padding:10px 16px 12px 10px}.score .who{flex:none;margin:0;font-size:0;gap:0}.film+.about{margin-top:136px}}
+@media(max-width:800px){.film .score{left:4%;top:calc(84.5% + 8px);width:92%}.film+.about{margin-top:152px}}
 
 .about{display:grid;grid-template-columns:minmax(0,690px) 300px;justify-content:space-between;gap:48px 64px;align-items:start;margin-top:clamp(48px,5vw,72px)}
 .about .dim{margin-bottom:12px}.about h2{font-size:clamp(28px,2.6vw,37px);line-height:1.2;text-wrap:balance}
@@ -56,7 +61,8 @@
 <main>
 <div class="head"><h1>To Suffocate Smiling</h1><p>Short film, writer and director</p></div>
 <div class="film"><div class="panel big" style="--c:#1f2a44"><a class="art poster" href="https://www.youtube.com/watch?v=1R-1Y7M-Jsg&amp;t=238s" aria-label="Watch To Suffocate Smiling on YouTube"><img src="img/poster-wide.webp" alt="Poster for To Suffocate Smiling" decoding="sync"></a></div>
-<div class="nt"><div class="who"><span><img src="img/adam-wink.svg" alt=""></span>Adam</div><p>You could be on mute!</p></div></div>
+<div class="nt"><div class="who"><span><img src="img/adam-wink.svg" alt=""></span>Adam</div><p>You could be on mute!</p></div>
+<div class="nt score"><div class="who"><span><img src="img/adam-wink.svg" alt=""></span>Adam</div><p>I collaborated with the master’s film score students and met Isaac Fowler. We worked together to compose this original score.</p></div></div>
 
 <section class="about">
 <div><p class="dim"><time datetime="2025-04-23">23 April 2025</time></p>
@@ -69,7 +75,7 @@
 <dl class="facts">
 <div><dt>Starring</dt><dd>Gary Needham as Otto</dd><dd>Matthew McDonnell as Jonah</dd></div>
 <div><dt>Selected by</dt><dd><img src="img/film/lift-off.webp" alt="Lift-Off Global Network Sessions, Official Selection" width="348" height="269"></dd></div>
-<div><dt>Music</dt><dd><a href="https://uppbeat.io/t/arnito/ima-to-yu-toki">Ima To Yu Toki by Arnito</a><small>From Uppbeat, licence code TI4DECS7PRFIWILT</small></dd></div>
+<div><dt>Music</dt><dd>Original score with Isaac Fowler</dd><dd><a href="https://uppbeat.io/t/arnito/ima-to-yu-toki">Ima To Yu Toki by Arnito</a><small>From Uppbeat, licence code TI4DECS7PRFIWILT</small></dd></div>
 </dl>
 </section>
 
