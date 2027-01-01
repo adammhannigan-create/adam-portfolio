@@ -89,7 +89,7 @@
 
 <section class="plan" aria-label="The Milanote board I planned the film on">
 <div class="nt"><div class="who"><span><img src="img/adam-wink.svg" alt=""></span>Adam</div><p>Failure to prepare, prepare to fail.</p></div>
-<video id="board" src="video/milanote.mp4" poster="video/milanote.webp" preload="none" muted loop playsinline controls aria-label="A tour of the Milanote board: synopsis, timetable, storyboards, shot order and crew notes"></video>
+<video id="board" src="video/milanote.mp4" poster="video/milanote.webp" preload="metadata" muted loop playsinline controls aria-label="A tour of the Milanote board: synopsis, timetable, storyboards, shot order and crew notes"></video>
 </section>
 </main>
 
@@ -108,14 +108,15 @@ onScreen(() => setTimeout(() => {
   f.src = 'https://www.youtube.com/embed/1R-1Y7M-Jsg?start=238&mute=1' + (calm ? '' : '&autoplay=1');
   $('.big').append(f);
 }, 1500));
-// the Milanote tour plays while it is on screen; once someone pauses it, it stays paused
+// the Milanote tour plays at double speed while it is on screen; once someone pauses it, it stays paused
+const v = $('#board');
+v.defaultPlaybackRate = v.playbackRate = 2;
 if (!calm) {
-  const v = $('#board');
   let auto = false;
   new IntersectionObserver(([e]) => {
     if (e.isIntersecting && (!v.currentTime || auto)) { auto = false; play(v) }
     else if (!e.isIntersecting && !v.paused) { auto = true; v.pause() }
-  }, { threshold: .5 }).observe(v);
+  }, { threshold: .25 }).observe(v);
 }
 </script>
 </body>
