@@ -63,7 +63,7 @@ nav.line::after{opacity:1}nav.slide::after{transition:opacity .2s,translate .25s
 .sec{margin-top:clamp(56px,6.1vw,88px);border-top:1px solid var(--line);padding-top:22px}
 .sec h2{font-size:clamp(28px,2.4vw,34px);line-height:1.15;margin-bottom:clamp(26px,2.5vw,36px)}
 .sec h3{font-size:24px;line-height:1.25}
-.dim,.tiles p,.rows span+span,.lately button span+span,.trips figcaption{color:var(--dim)}
+.dim,.tiles p,.rows span+span,.trips figcaption{color:var(--dim)}
 .feat{display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:center;margin-bottom:40px}
 .feat p{margin-top:12px;text-wrap:pretty}.feat h3+a,.feat p+a{display:inline-block;margin-top:12px}
 .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 12px}
@@ -71,7 +71,7 @@ nav.line::after{opacity:1}nav.slide::after{transition:opacity .2s,translate .25s
 .rows,.lately{border-bottom:1px solid var(--line)}
 .rows li,.lately li{border-top:1px solid var(--line);line-height:1.4}
 .rows li,.lately button{display:flex;justify-content:space-between;gap:20px;padding:11px 0}
-.rows span+span,.lately button span+span{flex:none}
+.rows span+span{flex:none}
 .lately button{width:100%;border:0;background:none;color:inherit;font-size:18px;line-height:1.4;text-align:left;cursor:pointer}
 .ld{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s cubic-bezier(.4,0,.2,1),visibility .3s}
 .open .ld{grid-template-rows:1fr;visibility:visible}.ld>div{overflow:hidden;min-height:0}
