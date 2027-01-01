@@ -105,13 +105,27 @@ addEventListener('pageshow', e => { if (e.persisted) $$('.big iframe').forEach(f
 // first visit to Home: the sentence, panel and photo rise in
 if (!here && !calm && !location.hash && !document.referrer.startsWith(location.origin)) {
   root.classList.add('first');
-  setTimeout(() => root.classList.remove('first'), 2100);
+  setTimeout(() => root.classList.remove('first'), 1100);
 }
 
-// Chrome loads pages ahead by itself (the speculationrules in each head); elsewhere, fetch them quietly once this page is done
-if (!HTMLScriptElement.supports?.('speculationrules')) addEventListener('load', () => {
-  const pages = $$('a[href]').filter(a => a.origin === location.origin && a.pathname !== location.pathname && !a.pathname.endsWith('.pdf')).map(a => a.pathname);
-  new Set(pages).forEach(p => fetch(p, { priority: 'low' }).catch(() => {}));
+// Chrome gets pages ready by itself (the speculationrules in each head; Home builds all its project pages up front).
+// A setting, an ad blocker or a low battery can stop that, other browsers don't do it, and GitHub's files go out of date after
+// ten minutes, which would make the next click wait. So keep the pages and shared files fresh in the browser's cache too.
+const warm = () => {
+  if (document.hidden || document.prerendering) return;
+  const pages = $$('a[href]').filter(a => a.origin === location.origin && !a.pathname.endsWith('.pdf')).map(a => a.origin + a.pathname);
+  const files = performance.getEntriesByType('resource').map(r => r.name).filter(u => u.startsWith(location.origin) && !u.endsWith('.mp4'));
+  new Set([...pages, ...files]).forEach(u => fetch(u, { priority: 'low' }).catch(() => {}));
+};
+onScreen(() => document.readyState === 'complete' ? warm() : addEventListener('load', warm));
+setInterval(warm, 240000);
+addEventListener('visibilitychange', warm);
+// back from the browser's memory, the pages it had ready are gone: ask for them again
+addEventListener('pageshow', e => {
+  if (!e.persisted) return;
+  const old = $('script[type=speculationrules]'), s = document.createElement('script');
+  s.type = old.type; s.textContent = old.textContent;
+  old.replaceWith(s);
 });
 
 addEventListener('DOMContentLoaded', () => {
