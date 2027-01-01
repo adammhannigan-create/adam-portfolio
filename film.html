@@ -22,9 +22,30 @@
 /* the comment sits just above the video and arrives with it */
 .film{position:relative}
 .nt{position:absolute;right:11.25%;bottom:calc(95% + 12px);width:240px;padding:14px 16px 16px;background:#fff;border-radius:10px;box-shadow:0 2px 14px rgba(17,18,20,.16);font-size:16px;line-height:1.42;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .28s .5s,transform .4s var(--ease) .5s,visibility .28s .5s}
-.big:has(.yt.on)+.nt{visibility:visible;opacity:1;transform:none}
+.big:has(.yt.on)~.nt{visibility:visible;opacity:1;transform:none}
 @media(max-width:1100px){.nt{right:0;display:flex;align-items:center;gap:8px;width:max-content;padding:7px 14px 7px 8px}.nt .who{margin:0;font-size:0;gap:0}}
 @media(max-width:800px){.nt{right:4%;bottom:calc(84.5% + 8px)}}
+
+/* the score comment follows the mute one 5 seconds later: beside the video, a third of the way up, or under it where there is no room */
+.film .score{right:calc(88.75% + 12px);bottom:33%;width:min(196px,calc(11.25% + var(--pad) - 24px));transition-delay:5.5s}
+@media(max-width:1200px){.film .score{right:auto;left:11.25%;bottom:auto;top:calc(95% + 12px);width:min(480px,77.5%);display:flex;align-items:flex-start;gap:8px;padding:10px 16px 12px 10px}.score .who{flex:none;margin:0;font-size:0;gap:0}.film+.about{margin-top:136px}}
+@media(max-width:800px){.film .score{left:4%;top:calc(84.5% + 8px);width:92%}.film+.about{margin-top:152px}}
+
+.about{display:grid;grid-template-columns:minmax(0,690px) 300px;justify-content:space-between;gap:48px 64px;align-items:start;margin-top:clamp(48px,5vw,72px)}
+.about .dim{margin-bottom:12px}.about h2{font-size:clamp(28px,2.6vw,37px);line-height:1.2;text-wrap:balance}
+.about h2+p{margin-top:28px}.about p+p{margin-top:18px}.about p{text-wrap:pretty}
+.facts{margin:0;font-size:17px;line-height:1.4}.facts div{border-top:1px solid var(--line);padding:14px 0 16px}
+.facts dt{color:var(--dim)}.facts dd{margin:2px 0 0}.facts small{display:block;color:var(--dim);font-size:15px}
+.facts img{width:174px;height:auto;margin-top:10px}
+
+.day{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:clamp(64px,7vw,104px)}
+.day img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px}.day img:first-child{grid-column:1/-1}
+
+.plan{margin-top:clamp(64px,7vw,104px);background:#1f2a44;border-radius:10px;padding:clamp(28px,5vw,72px) 11.25%}
+.plan .nt{position:static;visibility:visible;opacity:1;transform:none;transition:none;width:fit-content;margin:0 0 16px auto}
+.plan video{display:block;width:100%;height:auto;aspect-ratio:20/9;border-radius:6px;background:#e6e7ea}
+@media(max-width:1000px){.about{grid-template-columns:1fr}}
+@media(max-width:800px){.day{grid-template-columns:1fr}.plan{padding-inline:4%}.plan .nt{margin-bottom:12px}}
 </style>
 <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a:not([href*=':'],[href^='#'],[download])"},"eagerness":"immediate"}],"prerender":[{"where":{"selector_matches":"a:not([href*=':'],[href^='#'],[download])"},"eagerness":"moderate"}]}</script>
 <script src="site.js"></script>
@@ -40,7 +61,36 @@
 <main>
 <div class="head"><h1>To Suffocate Smiling</h1><p>Short film, writer and director</p></div>
 <div class="film"><div class="panel big" style="--c:#1f2a44"><a class="art poster" href="https://www.youtube.com/watch?v=1R-1Y7M-Jsg&amp;t=238s" aria-label="Watch To Suffocate Smiling on YouTube"><img src="img/poster-wide.webp" alt="Poster for To Suffocate Smiling" decoding="sync"></a></div>
-<div class="nt"><div class="who"><span><img src="img/adam-wink.svg" alt=""></span>Adam</div><p>You could be on mute!</p></div></div>
+<div class="nt"><div class="who"><span><img src="img/adam-wink.svg" alt=""></span>Adam</div><p>You could be on mute!</p></div>
+<div class="nt score"><div class="who"><span><img src="img/adam-wink.svg" alt=""></span>Adam</div><p>I collaborated with the master’s film score students and met Isaac Fowler. We worked together to compose this original score.</p></div></div>
+
+<section class="about">
+<div><p class="dim"><time datetime="2025-04-23">23 April 2025</time></p>
+<h2>“To Suffocate Smiling” is my debut short film, exploring the emotional weight carried by therapists and the silent struggles of men’s mental health.</h2>
+<p>Jonah, loosely based on myself, is struggling with his own personal crisis. Otto, a fictional therapist, can’t handle the weight of the conveyor belt system he works in.</p>
+<p>I wrote the film off the back of being in therapy in the summer of 2024. During the sessions, I felt the urge to ask him, “Are you okay?” I was fascinated by the cumulative weight of other patients’ problems unleashed onto just one person, over and over again. This led me to write the screenplay.</p>
+<p>I was a Film Studies student at the University of Liverpool at the time. It’s a theoretical course, so this was my first practical piece. I made it independently, and it isn’t associated with the university.</p>
+<p>All the crew did this voluntarily, so a massive thank you to them.</p>
+<p>This cost me £45! I would love to get funding for it and develop it further. <a href="mailto:adammhannigan@gmail.com?subject=To%20Suffocate%20Smiling">Email me if you can help</a>.</p></div>
+<dl class="facts">
+<div><dt>Starring</dt><dd>Gary Needham as Otto</dd><dd>Matthew McDonnell as Jonah</dd></div>
+<div><dt>Selected by</dt><dd><img src="img/film/lift-off.webp" alt="Lift-Off Global Network Sessions, Official Selection" width="348" height="269"></dd></div>
+<div><dt>Music</dt><dd>Original score with Isaac Fowler</dd><dd><a href="https://uppbeat.io/t/arnito/ima-to-yu-toki">Ima To Yu Toki by Arnito</a><small>From Uppbeat, licence code TI4DECS7PRFIWILT</small></dd></div>
+</dl>
+</section>
+
+<section class="day" aria-label="Photos from the day of the shoot">
+<img src="img/film/day-1.webp" alt="The crew setting up the camera and light in a wood-panelled room" width="2400" height="1600" loading="lazy">
+<img src="img/film/day-2.webp" alt="Three of the crew by the windows with the camera and a light" width="1400" height="928" loading="lazy">
+<img src="img/film/day-3.webp" alt="Lining up a shot while the actor playing Jonah waits" width="1400" height="928" loading="lazy">
+<img src="img/film/day-4.webp" alt="Sitting in the therapist’s chair on set, beside a lit lamp" width="1400" height="933" loading="lazy">
+<img src="img/film/day-5.webp" alt="Two of the crew between takes, one holding a stills camera" width="1400" height="928" loading="lazy">
+</section>
+
+<section class="plan" aria-label="The Milanote board I planned the film on">
+<div class="nt"><div class="who"><span><img src="img/adam-wink.svg" alt=""></span>Adam</div><p>Failure to prepare, prepare to fail.</p></div>
+<video id="board" src="video/milanote.mp4" poster="video/milanote.webp" preload="metadata" muted loop playsinline controls aria-label="A tour of the Milanote board: synopsis, timetable, storyboards, shot order and crew notes"></video>
+</section>
 </main>
 
 <footer id="foot"><p>Email me</p>
@@ -58,6 +108,16 @@ onScreen(() => setTimeout(() => {
   f.src = 'https://www.youtube.com/embed/1R-1Y7M-Jsg?start=238&mute=1' + (calm ? '' : '&autoplay=1');
   $('.big').append(f);
 }, 1500));
+// the Milanote tour plays at double speed while it is on screen; once someone pauses it, it stays paused
+const v = $('#board');
+v.defaultPlaybackRate = v.playbackRate = 2;
+if (!calm) {
+  let auto = false;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && (!v.currentTime || auto)) { auto = false; play(v) }
+    else if (!e.isIntersecting && !v.paused) { auto = true; v.pause() }
+  }, { threshold: .25 }).observe(v);
+}
 </script>
 </body>
 </html>
