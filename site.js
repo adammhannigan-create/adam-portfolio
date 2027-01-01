@@ -125,6 +125,24 @@ addEventListener('DOMContentLoaded', () => {
     else head.classList.toggle('away', d > 0);
     last = y;
   }, { passive: true });
+  // the line draws in under the first link you point at, slides to the next, and rests on the page you are on
+  const nav = $('nav'), on = nav.querySelector('[aria-current]');
+  const put = (x, w) => { nav.style.setProperty('--x', x + 'px'); nav.style.setProperty('--w', w + 'px') };
+  const under = a => {
+    if (!nav.classList.contains('line')) { nav.classList.remove('slide'); put(a.offsetLeft, 0); getComputedStyle(nav, '::after').width }
+    nav.classList.add('line', 'slide');
+    put(a.offsetLeft, a.offsetWidth);
+  };
+  const rest = () => on ? under(on) : nav.classList.remove('line');
+  // placed without moving, on arrival and whenever the links shift
+  const settle = () => { if (on) { nav.classList.remove('slide'); nav.classList.add('line'); put(on.offsetLeft, on.offsetWidth) } else rest() };
+  nav.querySelectorAll(':scope>a').forEach(a => a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') under(a) }));
+  nav.addEventListener('pointerleave', rest);
+  ct.addEventListener('pointerenter', rest);
+  settle();
+  document.fonts.ready.then(settle);
+  addEventListener('resize', settle);
+  addEventListener('pageshow', e => { if (e.persisted) settle() });
   // a mouse opens Contact by pointing, so its click must not shut it; touch and keyboard still toggle
   ct.addEventListener('mouseenter', () => { if (mouse.matches) ct.open = true });
   ct.addEventListener('mouseleave', () => { if (mouse.matches) ct.open = false });
