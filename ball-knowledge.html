@@ -48,7 +48,26 @@
 [data-note=today] .today .nt{grid-template-rows:1fr;margin-bottom:16px}
 [data-note=today] .today .nt>div{padding-block:14px 16px}
 }
-@media(max-width:480px){.try>p{display:none}}
+@media(max-width:480px){
+.try>p{display:none}
+/* Phones: the game grows to fill the screen as it arrives, holds there for about a screen of scrolling, then lets go.
+   It is ordinary page scrolling with the game pinned, so nobody can get stuck. */
+html{scroll-padding-top:0;scroll-snap-type:y proximity}
+/* snap only on the way in: left on, it pulls short swipes back and they never get out */
+.in-game{scroll-snap-type:none}
+.in-game header{translate:0 -100%!important}
+.play{max-width:none}
+/* always open here: folding it away would move the page while the game is being played */
+[data-note] .play .nt{visibility:visible;opacity:1;grid-template-rows:1fr;margin-bottom:16px}
+[data-note] .play .nt>div{padding-block:14px 16px}
+.track{height:185vh;height:185lvh;margin:0 calc(-1*var(--pad));scroll-snap-align:start;scroll-snap-stop:always;view-timeline:--game}
+#game{position:sticky;top:0;height:100vh;height:100dvh;border-radius:0;overflow:clip;animation:fill linear both;animation-timeline:--game}
+}
+@keyframes fill{
+entry 0%{scale:.9;border-radius:28px}
+entry 100%,contain 60%{scale:1;border-radius:0}
+contain 100%{scale:.9;border-radius:28px}
+}
 .nb{width:240px;flex:none;padding:14px 16px 16px;background:#fff;border-radius:10px;box-shadow:0 2px 14px rgba(17,18,20,.16);font-size:16px;line-height:1.42;text-align:left}
 .score{margin-top:clamp(72px,8.3vw,120px)}
 .score h2{font:400 clamp(38px,3.7vw,52px)/1.05 Anton,Impact,sans-serif;letter-spacing:0;text-transform:uppercase;text-align:center;text-wrap:balance}
@@ -84,7 +103,7 @@
 <div class="panel big" style="--c:#1a3fd6"><div class="art word">Ball<br>Knowledge<img src="img/ball.svg" alt="" decoding="sync"></div></div>
 
 <section class="try"><h2>Have a go</h2><p>All ten games from 29 December 2026.</p>
-<div class="go play"><div class="nt"><div><div class="who"><span><img src="img/adam-wink.svg" alt=""></span>Adam</div><p>This works, play it here.</p></div></div><div id="game"></div></div>
+<div class="go play"><div class="nt"><div><div class="who"><span><img src="img/adam-wink.svg" alt=""></span>Adam</div><p>This works, play it here.</p></div></div><div class="track"><div id="game"></div></div></div>
 <div class="go today"><div class="nt"><div><div class="who"><span><img src="img/adam-wink.svg" alt=""></span>Adam</div><p>That was 29 December. Today's games are here.</p></div></div><a class="live" href="https://hopeful-marten.apps.podda.app/">Play today's games<span aria-hidden="true">↗︎</span></a></div>
 </section>
 <section class="score"><h2>What’s your ball knowledge like?</h2>
@@ -103,8 +122,23 @@
 BK.mount($('#game'));
 // Adam's note slides in once the game is on screen and stays until someone plays, then moves to the button
 const box = $('.try'), io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { box.dataset.note = 'play'; io.disconnect() } }, { threshold: .35 });
-io.observe($('.play'));
+io.observe($('.play .nt'));
 $('.play').addEventListener('click', e => { if (e.composedPath().some(n => n.matches?.('a, button'))) { io.disconnect(); box.dataset.note = 'today' } });
+// Phones: playing or scrolling inside the game winds the hold back to its start, so small scrolls never add up to a push out.
+// The game is pinned, so this shows nothing; a tap on a game only partly in view brings it to full screen.
+const track = $('.track'), phone = matchMedia('(max-width:480px)'), bar = $('meta[name=theme-color]');
+const hold = e => {
+  const { top, bottom } = track.getBoundingClientRect(), pinned = top <= 0 && bottom >= innerHeight;
+  if (phone.matches && Math.abs(top) > 1 && (pinned || e.type === 'click')) scrollTo({ top: scrollY + top, behavior: pinned || calm ? 'instant' : 'smooth' });
+};
+track.addEventListener('click', hold);
+$('#game').shadowRoot.addEventListener('scroll', hold, { capture: true, passive: true });
+// the site's header stays out of the way, and the browser's bar turns blue, while the game has the screen
+new IntersectionObserver(([e]) => {
+  const on = phone.matches && e.isIntersecting;
+  root.classList.toggle('in-game', on);
+  bar.content = on ? '#1a3fd6' : '#ffffff';
+}, { rootMargin: '0px 0px -99% 0px' }).observe(track);
 }</script>
 </body>
 </html>
