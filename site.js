@@ -176,12 +176,14 @@ addEventListener('DOMContentLoaded', () => {
   });
 
   /* ---------- Home ---------- */
-  // each site video starts from the top when most of it is on screen, and rewinds once it is off
+  // each site video starts from the top as soon as it comes into view, and rewinds once it is off
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { const v = film(e.target); if (e.intersectionRatio >= .8) play(v) }
+    if (e.isIntersecting) { const v = film(e.target); if (e.intersectionRatio >= .2) play(v) }
     else { const v = e.target.querySelector('video'); if (v) { v.pause(); v.currentTime = 0 } }
-  }), { threshold: [0, .8] });
+  }), { threshold: [0, .2] });
   $$('.sec [data-video]').forEach(p => io.observe(p));
+  // and is loaded before you get there
+  onScreen(() => $$('.sec [data-video]').forEach(film));
 
   // Lately opens on hover with a mouse, on tap or Enter otherwise
   const row = li => $$('.lately li').forEach(l => { l.classList.toggle('open', l === li); l.firstElementChild.setAttribute('aria-expanded', l === li) });
