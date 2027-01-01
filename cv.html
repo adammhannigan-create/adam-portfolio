@@ -11,7 +11,8 @@
 <meta property="og:url" content="https://adammhannigan-create.github.io/adam-portfolio/cv.html">
 <meta property="og:image" content="https://adammhannigan-create.github.io/adam-portfolio/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme:dark)">
 <link rel="icon" type="image/png" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="fonts/gelasio.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,12 +23,13 @@
 <script src="site.js"></script>
 <style>
 @font-face{font-family:"EB Garamond";src:url(fonts/eb-garamond.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{--bg:#f3f4f5}
-footer button{background:#fff}
+:root{--bg:#f3f4f5;--mark:#ffefb0;--lit:#ffd34d}
+@media(prefers-color-scheme:dark){:root{--bg:#131416;--mark:#4a4022;--lit:#7a6320}.dl:hover{color:var(--dim)!important}}
+footer button{background:var(--card)}
 .doc{margin-top:12px!important}
 .dl{display:table;margin:8px auto 0;padding:8px 0;font-size:17px;line-height:1.4;text-decoration:underline;text-decoration-color:#9a9ca1;text-decoration-thickness:1px;text-underline-offset:3px}
 .dl:hover{color:#55575c}
-.doc{position:relative;box-sizing:border-box;width:840px;min-height:1188px;max-width:100%;margin:0 auto;background:#fff;box-shadow:0 1px 3px rgba(17,18,20,.16);padding:60px 0 56px;font-family:'EB Garamond',Garamond,Georgia,serif;font-size:16px;line-height:1.32}
+.doc{position:relative;box-sizing:border-box;width:840px;min-height:1188px;max-width:100%;margin:0 auto;background:var(--card);box-shadow:0 1px 3px rgba(17,18,20,.16);padding:60px 0 56px;font-family:'EB Garamond',Garamond,Georgia,serif;font-size:16px;line-height:1.32}
 .doc p,.doc h1,.doc h2,.doc h3,.doc ul{margin:0}
 .doc h1,.doc h2,.doc .p,.doc h3,.doc li{box-sizing:border-box;padding-left:76px;padding-right:76px}
 .doc h1,.doc h2{font-family:inherit;font-weight:700;letter-spacing:0}
@@ -37,12 +39,12 @@ footer button{background:#fff}
 .doc ul{list-style:none;padding:0}
 .doc li{padding-left:120px}
 .doc li .t{display:block;position:relative}
-.doc li .t::before{content:"";position:absolute;left:-18px;top:.58em;width:5px;height:5px;border:1px solid #111214;border-radius:50%}
+.doc li .t::before{content:"";position:absolute;left:-18px;top:.58em;width:5px;height:5px;border:1px solid var(--ink);border-radius:50%}
 .doc .p+.p{margin-top:4px}
 .doc hr{border:0;border-top:1px solid #9a9ca1;margin:14px 76px 0}
 .it{position:relative;outline:none}
-mark{background:#ffefb0;color:inherit;transition:background .18s}
-.nt{position:absolute;top:0;z-index:2;box-sizing:border-box;width:240px;padding:14px 16px 16px;background:#fff;border-radius:10px;box-shadow:0 2px 14px rgba(17,18,20,.16);font-family:Switzer,'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.42;visibility:hidden;opacity:0;transition:opacity .18s,transform .18s,visibility .18s}
+mark{background:var(--mark);color:inherit;transition:background .18s}
+.nt{position:absolute;top:0;z-index:2;box-sizing:border-box;width:240px;padding:14px 16px 16px;background:var(--card);border-radius:10px;box-shadow:0 2px 14px rgba(17,18,20,.16);font-family:Switzer,'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.42;visibility:hidden;opacity:0;transition:opacity .18s,transform .18s,visibility .18s}
 .nt::before{content:"";position:absolute;top:0;bottom:0;width:24px}
 .r .nt{left:calc(100% + 16px);transform:translateX(-8px)}
 .r .nt::before{right:100%}
@@ -51,16 +53,16 @@ mark{background:#ffefb0;color:inherit;transition:background .18s}
 .up .nt{top:auto;bottom:0}
 .nt a{display:table;margin-top:8px;text-decoration:underline;text-decoration-color:#9a9ca1;text-decoration-thickness:1px;text-underline-offset:3px}
 .it:focus-within .nt,.doc[data-fresh] .first .nt{visibility:visible;opacity:1;transform:none}
-.it:focus-within mark,.doc[data-fresh] .first mark{background:#ffd34d}
-.it:focus-visible mark{outline:2px solid #111214;outline-offset:2px}
+.it:focus-within mark,.doc[data-fresh] .first mark{background:var(--lit)}
+.it:focus-visible mark{outline:2px solid var(--ink);outline-offset:2px}
 @media (hover:hover){
 .it:hover .nt{visibility:visible;opacity:1;transform:none}
-.it:hover mark{background:#ffd34d}
+.it:hover mark{background:var(--lit)}
 .doc:has(.it:hover) .it:not(:hover) .nt{visibility:hidden;opacity:0}
-.doc:has(.it:hover) .it:not(:hover) mark{background:#ffefb0}
+.doc:has(.it:hover) .it:not(:hover) mark{background:var(--mark)}
 }
 @media (max-width:1355px){
-.nt{position:static;display:none;width:auto;margin:10px 0 14px;transform:none!important;transition:none;background:#f3f4f5;box-shadow:none}
+.nt{position:static;display:none;width:auto;margin:10px 0 14px;transform:none!important;transition:none;background:var(--soft);box-shadow:none}
 .nt::before{display:none}
 .it:hover .nt,.it:focus-within .nt,.doc[data-fresh] .first .nt{display:block}
 .doc:has(.it:hover) .it:not(:hover) .nt{display:none}
