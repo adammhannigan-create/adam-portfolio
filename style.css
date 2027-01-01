@@ -17,7 +17,10 @@ img{display:block}
 header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 calc(-1*var(--pad));padding:16px var(--pad);font-size:17px;white-space:nowrap;position:sticky;top:0;z-index:10;background:var(--bg);view-transition-name:header;transition:translate .3s var(--ease)}
 /* slides away going down the page, comes back going up; stays put for keyboard users and while Contact is open */
 header.away:not(:has(:focus-visible,[open])){translate:0 -100%}
-header a{text-decoration:none;padding:10px 0}header>a{font:400 24px/1.2 Gelasio,Georgia,serif;letter-spacing:-.022em;padding:8px 0}nav{display:flex;align-items:center;gap:22px}
+header a{text-decoration:none;padding:10px 0}header>a{font:400 24px/1.2 Gelasio,Georgia,serif;letter-spacing:-.022em;padding:8px 0}nav{display:flex;align-items:center;gap:22px;position:relative}
+/* one line for all the links; site.js moves it under the one you point at */
+nav::after{content:"";position:absolute;left:0;bottom:8px;width:var(--w,0);height:1.5px;background:var(--ink);opacity:0;translate:var(--x,0);pointer-events:none;transition:opacity .2s}
+nav.line::after{opacity:1}nav.slide::after{transition:opacity .2s,translate .25s var(--ease),width .25s var(--ease)}
 .ct{position:relative;margin:4px 0}
 .ct summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;padding:6px 16px 6px 6px;border-radius:999px;background:var(--ink);color:#fff}
 .ct summary::-webkit-details-marker{display:none}
@@ -99,7 +102,7 @@ footer .end{justify-content:space-between;margin-top:clamp(36px,4.5vw,64px);font
 @media(max-width:800px){.feat,.two{grid-template-columns:1fr;gap:16px}.feat{margin-bottom:44px}.two{gap:40px}.tiles{grid-template-columns:1fr;gap:30px}.trips{grid-template-columns:1fr 1fr}.hero{aspect-ratio:1}
 .big,.sec [data-video]{aspect-ratio:1.333}.big .word{font-size:15cqw}.big .poster,.big iframe.yt{width:92%}
 .lr{gap:16px;font-size:16px}.lr>img,.fit{width:116px;height:96px}.ref{gap:16px;padding:20px}.ref img{width:60px;height:60px}}
-@media(max-width:480px){header{font-size:16px}nav>a{display:none}}
+@media(max-width:480px){header{font-size:16px}nav>a,nav::after{display:none}}
 @media(max-width:360px){.ct summary{gap:6px;padding-right:12px}.ct li a{gap:12px;padding:9px 8px}}
 
 /* ---------- movement ---------- */
