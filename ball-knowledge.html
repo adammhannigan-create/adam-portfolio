@@ -11,7 +11,8 @@
 <meta property="og:url" content="https://adammhannigan-create.github.io/adam-portfolio/ball-knowledge.html">
 <meta property="og:image" content="https://adammhannigan-create.github.io/adam-portfolio/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme:dark)">
 <link rel="icon" type="image/png" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="fonts/gelasio.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,17 +30,17 @@
 .try>p{margin-top:8px}
 .go{position:relative;margin-top:clamp(20px,2vw,28px)}
 .play{width:100%;max-width:390px}
-#game{height:780px;border-radius:24px;background:#1a3fd6}
+#game{height:780px;border-radius:24px;background:#1a3fd6;color:#111214;color-scheme:light}
 .live{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 24px;border-radius:10px;background:#d7ff3a;color:#1d2600;font-weight:700;text-decoration:none}
 .who span{--d:40px}
 .nt{position:absolute;left:calc(100% + 16px);width:240px;visibility:hidden;opacity:0;transform:translateX(-8px);transition:opacity .28s,transform .4s var(--ease),visibility .28s;text-align:left}
-.nt>div{padding:14px 16px 16px;background:#fff;border-radius:10px;box-shadow:0 2px 14px rgba(17,18,20,.16);font-size:16px;line-height:1.42}
+.nt>div{padding:14px 16px 16px;background:var(--card);border-radius:10px;box-shadow:0 2px 14px rgba(17,18,20,.16);font-size:16px;line-height:1.42}
 .play .nt{top:236px}.today .nt{top:0}
 [data-note=play] .play .nt,[data-note=today] .today .nt{visibility:visible;opacity:1;transform:none}
 @media(max-width:980px){
 .today{width:100%;max-width:390px}
 .nt{position:static;display:grid;width:auto;transform:none;transition:opacity .28s,grid-template-rows .4s var(--ease),margin .4s,visibility .28s}
-.nt>div{min-height:0;overflow:hidden;background:#f3f4f5;box-shadow:none}
+.nt>div{min-height:0;overflow:hidden;background:var(--soft);box-shadow:none}
 .play .nt{grid-template-rows:1fr;margin-bottom:16px}
 .today .nt{grid-template-rows:0fr}
 .today .nt>div{padding-block:0}
@@ -68,7 +69,7 @@ entry 0%{scale:.9;border-radius:28px}
 entry 100%,contain 60%{scale:1;border-radius:0}
 contain 100%{scale:.9;border-radius:28px}
 }
-.nb{width:240px;flex:none;padding:14px 16px 16px;background:#fff;border-radius:10px;box-shadow:0 2px 14px rgba(17,18,20,.16);font-size:16px;line-height:1.42;text-align:left}
+.nb{width:240px;flex:none;padding:14px 16px 16px;background:var(--card);border-radius:10px;box-shadow:0 2px 14px rgba(17,18,20,.16);font-size:16px;line-height:1.42;text-align:left}
 .score{margin-top:clamp(72px,8.3vw,120px)}
 .score h2{font:400 clamp(38px,3.7vw,52px)/1.05 Anton,Impact,sans-serif;letter-spacing:0;text-transform:uppercase;text-align:center;text-wrap:balance}
 .lb{display:flex;justify-content:center;align-items:flex-start;gap:24px;margin-top:clamp(20px,2.5vw,36px)}
@@ -80,8 +81,8 @@ contain 100%{scale:.9;border-radius:28px}
 .pop .nb{position:absolute;left:calc(100% + 16px);top:72px}
 @media(max-width:1180px){
 .lb{flex-direction:column;align-items:center}
-.nb{order:-1;box-sizing:border-box;width:100%;max-width:804px;background:#f3f4f5;box-shadow:none}
-.pop .nb{position:static;margin-bottom:24px;background:#fff}
+.nb{order:-1;box-sizing:border-box;width:100%;max-width:804px;background:var(--soft);box-shadow:none}
+.pop .nb{position:static;margin-bottom:24px;background:var(--card)}
 }
 @media(max-width:800px){
 .lb{gap:20px}
@@ -126,7 +127,7 @@ io.observe($('.play .nt'));
 $('.play').addEventListener('click', e => { if (e.composedPath().some(n => n.matches?.('a, button'))) { io.disconnect(); box.dataset.note = 'today' } });
 // Phones: playing or scrolling inside the game winds the hold back to its start, so small scrolls never add up to a push out.
 // The game is pinned, so this shows nothing; a tap on a game only partly in view brings it to full screen.
-const track = $('.track'), phone = matchMedia('(max-width:480px)'), bar = $('meta[name=theme-color]');
+const track = $('.track'), phone = matchMedia('(max-width:480px)'), bars = $$('meta[name=theme-color]'), plain = bars.map(b => b.content);
 const hold = e => {
   const { top, bottom } = track.getBoundingClientRect(), pinned = top <= 0 && bottom >= innerHeight;
   if (phone.matches && Math.abs(top) > 1 && (pinned || e.type === 'click')) scrollTo({ top: scrollY + top, behavior: pinned || calm ? 'instant' : 'smooth' });
@@ -137,7 +138,7 @@ $('#game').shadowRoot.addEventListener('scroll', hold, { capture: true, passive:
 new IntersectionObserver(([e]) => {
   const on = phone.matches && e.isIntersecting;
   root.classList.toggle('in-game', on);
-  bar.content = on ? '#1a3fd6' : '#ffffff';
+  bars.forEach((b, i) => b.content = on ? '#1a3fd6' : plain[i]);
 }, { rootMargin: '0px 0px -99% 0px' }).observe(track);
 }</script>
 </body>
